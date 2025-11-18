@@ -25,7 +25,7 @@ namespace RestaurantSystemTask
                     case "1": AddTable(tables); break;
                     case "2": ShowEmptyTables(tables); break;
                     case "0": return;
-                    default: Console.WriteLine("Yanlis secim!"); Console.ReadKey(); break;
+                    default: Console.WriteLine("Yanlis secim"); Console.ReadKey(); break;
                 }
             }
         }
@@ -45,7 +45,7 @@ namespace RestaurantSystemTask
                 IsReserved = false
             });
 
-            Console.WriteLine("Masa elave olundu!");
+            Console.WriteLine("Masa elave olundu");
             Console.ReadKey();
         }
 
@@ -54,7 +54,7 @@ namespace RestaurantSystemTask
             var empty = tables.Where(t => !t.IsReserved).ToList();
 
             if (!empty.Any())
-                Console.WriteLine("Bos masa yoxdur!");
+                Console.WriteLine("Bos masa yoxdur");
             else
                 foreach (var t in empty)
                     Console.WriteLine($"ID: {t.Id} | {t.Name} | {t.Price} AZN");

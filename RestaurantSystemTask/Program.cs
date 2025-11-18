@@ -18,7 +18,6 @@ namespace RestaurantSystemTask
         static void Main(string[] args)
         {
             SeedDefaultAdmin();
-            SeedDefaultUser();
 
             while (true)
             {
@@ -27,6 +26,7 @@ namespace RestaurantSystemTask
                 Console.WriteLine("1. Admin Login");
                 Console.WriteLine("2. Manager Login");
                 Console.WriteLine("3. User Login");
+                Console.WriteLine("4. User Register");
                 Console.WriteLine("0. Cixis");
                 Console.Write("Secim edin: ");
 
@@ -37,21 +37,19 @@ namespace RestaurantSystemTask
                     case "1": AdminLogin(); break;
                     case "2": ManagerLogin(); break;
                     case "3": UserLogin(); break;
+                    case "4": UserRegister(); break;
                     case "0": return;
-                    default: Console.WriteLine("Yanlis secim!"); Console.ReadKey(); break;
+                    default: Console.WriteLine("Yanlis secim"); Console.ReadKey(); break;
                 }
             }
         }
 
         static void SeedDefaultAdmin()
         {
-            admins.Add(new Admin { Id = 1, Username = "admin", Password = "123", Balance = 0 });
+            admins.Add(new Admin { Id = 1, Username = "telman", Password = "123", Balance = 0 });
         }
 
-        static void SeedDefaultUser()
-        {
-            users.Add(new User { Id = 1, Username = "user", Password = "123" });
-        }
+
 
         static void AdminLogin()
         {
@@ -63,7 +61,7 @@ namespace RestaurantSystemTask
             var admin = admins.FirstOrDefault(a => a.Username == user && a.Password == pass);
             if (admin == null)
             {
-                Console.WriteLine("Duzgun login deyil!");
+                Console.WriteLine("Duzgun login deyil");
                 Console.ReadKey();
                 return;
             }
@@ -81,7 +79,7 @@ namespace RestaurantSystemTask
             var manager = managers.FirstOrDefault(a => a.Username == user && a.Password == pass);
             if (manager == null)
             {
-                Console.WriteLine("Duzgun login deyil!");
+                Console.WriteLine("Duzgun login deyil");
                 Console.ReadKey();
                 return;
             }
@@ -99,12 +97,36 @@ namespace RestaurantSystemTask
             var userObj = users.FirstOrDefault(a => a.Username == user && a.Password == pass);
             if (userObj == null)
             {
-                Console.WriteLine("Duzgun login deyil!");
+                Console.WriteLine("Duzgun login deyil");
                 Console.ReadKey();
                 return;
             }
 
             userObj.UserPanel(tables, ref systemBalance);
+        }
+        static void UserRegister()
+        {
+            Console.Write("Yeni username: ");
+            string username = Console.ReadLine();
+            if (users.Any(u => u.Username == username))
+            {
+                Console.WriteLine("Bu username artiq movcuddur");
+                Console.ReadKey();
+                return;
+            }
+            Console.Write("Password: ");
+            string password = Console.ReadLine();
+            Console.Write("Balans");
+            int balance = int.Parse(Console.ReadLine());
+            users.Add(new User
+            {
+                Id = users.Count + 1,
+                Username = username,
+                Password = password,
+                Balance = balance
+            });
+            Console.WriteLine("Qeydiyyat ugurla tamamlandi");
+            Console.ReadKey();
         }
     }
 }

@@ -31,7 +31,7 @@ namespace RestaurantSystemTask.Models
                     case "3": ShowManagers(managers); break;
                     case "4": ShowBalance(systemBalance); break;
                     case "0": return;
-                    default: Console.WriteLine("Yanlis secim!"); Console.ReadKey(); break;
+                    default: Console.WriteLine("Yanlis secim"); Console.ReadKey(); break;
                 }
             }
         }
@@ -43,7 +43,7 @@ namespace RestaurantSystemTask.Models
 
             if (managers.Any(m => m.Username == username))
             {
-                Console.WriteLine("Bu username artiq movcuddur!");
+                Console.WriteLine("Bu username artiq movcuddur");
                 Console.ReadKey();
                 return;
             }
@@ -58,7 +58,7 @@ namespace RestaurantSystemTask.Models
                 Password = password
             });
 
-            Console.WriteLine("Manager elave olundu!");
+            Console.WriteLine("Manager elave olundu");
             Console.ReadKey();
         }
 
@@ -71,20 +71,20 @@ namespace RestaurantSystemTask.Models
             var manager = managers.FirstOrDefault(m => m.Id == id);
             if (manager == null)
             {
-                Console.WriteLine("Manager tapilmadi!");
+                Console.WriteLine("Manager tapilmadi");
                 Console.ReadKey();
                 return;
             }
 
             managers.Remove(manager);
-            Console.WriteLine("Manager silindi!");
+            Console.WriteLine("Manager silindi");
             Console.ReadKey();
         }
 
         private void ShowManagers(List<Manager> managers)
         {
             if (!managers.Any())
-                Console.WriteLine("Manager yoxdur!");
+                Console.WriteLine("Manager yoxdur");
             else
                 foreach (var m in managers)
                     Console.WriteLine($"ID: {m.Id} | Username: {m.Username}");

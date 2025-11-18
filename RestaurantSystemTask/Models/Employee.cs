@@ -10,10 +10,7 @@ namespace RestaurantSystemTask.Models
     {
         public string Position { get; set; }
 
-        public void ServeTable(int tableId)
-        {
-            Console.WriteLine($"İşçi {Username} {tableId}-ci masaya xidmət göstərdi.");
-        }
+     
     }
 
 }
